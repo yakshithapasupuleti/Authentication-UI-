@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project 17 - Auth + Cart</title>
+    <link rel="stylesheet" href="Exp17.css">
+</head>
+<body>
+
+<div class="auth-container" id="authContainer">
+    <div class="auth-box">
+        <h2 id="formTitle">Login</h2>
+
+        <input type="text" id="name" placeholder="Full Name" class="hidden">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" class="hidden">
+
+        <button onclick="submitForm()">Submit</button>
+
+        <p id="toggleText">
+            Don't have an account?
+            <span onclick="toggleForm()">Register</span>
+        </p>
+    </div>
+</div>
+
+<div class="shop-container hidden" id="shopContainer">
+
+    <header>
+        <h2>Mini Shop</h2>
+        <div>
+            <button onclick="logout()">Logout</button>
+            <button onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</button>
+        </div>
+    </header>
+
+    <div class="filters">
+        <input type="text" id="search" placeholder="Search..." onkeyup="filterProducts()">
+        <select id="categoryFilter" onchange="filterProducts()">
+            <option value="all">All</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Shirts">Shirts</option>
+            <option value="Watches">Watches</option>
+        </select>
+    </div>
+
+    <div class="products" id="productList"></div>
+
+</div>
+
+<div class="cart hidden" id="cart">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <h4>Total: ₹<span id="total">0</span></h4>
+</div>
+
+<script src="Exp17.js"></script>
+</body>
+</html>
